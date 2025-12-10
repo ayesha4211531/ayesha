@@ -20,7 +20,7 @@ db.connect(err => {
     console.error('DB connection error:', err);
     return;
   }
-  console.log('Connected to MySQL');
+  console.log('Connected to MySQL server');
 });
 
 // REGISTER
@@ -47,7 +47,7 @@ app.post('/api/login', (req, res) => {
   }
 
   const sql = 'SELECT * FROM users WHERE email = ? AND password = ? LIMIT 1';
-  db.query(sql, [email, password], (err, results) => {
+  db.query(sql, [email, password,], (err, results) => {
     if (err) return res.json({ status: 'error', message: err.message });
 
     if (results.length > 0) {
